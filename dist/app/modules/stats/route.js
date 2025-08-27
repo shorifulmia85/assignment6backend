@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.StatsRoutes = void 0;
+const express_1 = require("express");
+const checkAuth_1 = require("../../middlewares/checkAuth");
+const auth_interface_1 = require("../auth/auth.interface");
+const controller_1 = require("./controller");
+const router = (0, express_1.Router)();
+router.get("/", (0, checkAuth_1.checkAuth)(auth_interface_1.Role.ADMIN, auth_interface_1.Role.DRIVER, auth_interface_1.Role.RIDER), controller_1.statsController.getAnalytics);
+exports.StatsRoutes = router;
